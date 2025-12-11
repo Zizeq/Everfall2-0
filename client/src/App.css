@@ -1,0 +1,84 @@
+/* client/src/App.css */
+
+/* Reset default margins so the game touches the edges */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* This container holds your title and the game */
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* --- THE VISUAL NOVEL ENGINE STYLES --- */
+
+.vn-container {
+  /* Fills the remaining space below the title */
+  flex-grow: 1; 
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  background-color: #222; /* Fallback if image missing */
+}
+
+.character-layer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 90%;
+  pointer-events: none; /* Allows clicks to pass through to the background */
+  z-index: 10;
+}
+
+.character-sprite {
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+}
+
+.dialogue-box {
+  position: absolute;
+  bottom: 30px;
+  left: 15%;
+  right: 15%;
+  min-height: 180px;
+  
+  /* Semi-transparent black glass look */
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #c5a059; /* Your Gold Accent */
+  border-radius: 12px;
+  padding: 25px;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  z-index: 20;
+  cursor: pointer; /* Shows user they can click to advance */
+}
+
+.name-tag {
+  position: absolute;
+  top: -18px;
+  left: 40px;
+  padding: 5px 25px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #1a1a1a; /* Dark text on colored badge */
+  border-radius: 4px;
+  text-transform: uppercase;
+  border: 2px solid white;
+}
+
+.dialogue-text {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin: 10px 0 0 0;
+}
