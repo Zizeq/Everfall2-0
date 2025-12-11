@@ -1,84 +1,115 @@
-/* client/src/App.css */
+/* Reset & Base */
+:root {
+  --bg-deep: #0f111a;
+  --accent-gold: #c5a059;
+  --bg-glass: rgba(15, 17, 26, 0.85);
+  --border-radius: 12px;
+  --text-main: #e0e0e0;
+}
 
-/* Reset default margins so the game touches the edges */
 body {
   margin: 0;
   padding: 0;
-  background-color: #000;
-  color: white;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Lato', sans-serif;
+  overflow: hidden;
 }
 
-/* This container holds your title and the game */
+/* The Game Wrapper */
 .game-wrapper {
-  display: flex;
-  flex-direction: column;
+  width: 100vw;
   height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* --- THE VISUAL NOVEL ENGINE STYLES --- */
-
+/* Visual Novel Container */
 .vn-container {
-  /* Fills the remaining space below the title */
-  flex-grow: 1; 
   position: relative;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Pushes content to bottom */
+  align-items: center;
   overflow: hidden;
-  background-color: #222; /* Fallback if image missing */
+  /* Default dark background if image is missing */
+  background-color: #000;
+  transition: background-image 0.5s ease-in-out;
 }
 
+/* Character Layer */
 .character-layer {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 90%;
-  pointer-events: none; /* Allows clicks to pass through to the background */
-  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none; /* Let clicks pass through to container */
+  z-index: 1;
 }
 
 .character-sprite {
-  height: 100%;
-  object-fit: contain;
+  max-height: 85vh;
+  width: auto;
   filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+  transition: opacity 0.3s ease;
 }
 
+/* Dialogue Box */
 .dialogue-box {
   position: absolute;
   bottom: 30px;
-  left: 15%;
-  right: 15%;
-  min-height: 180px;
+  width: 90%;
+  max-width: 1200px;
+  min-height: 200px;
   
-  /* Semi-transparent black glass look */
-  background: rgba(0, 0, 0, 0.85);
-  border: 2px solid #c5a059; /* Your Gold Accent */
-  border-radius: 12px;
-  padding: 25px;
+  /* Glassmorphism */
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   
+  /* Borders */
+  border: 1px solid rgba(197, 160, 89, 0.2); 
+  border-top: 3px solid var(--accent-gold);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  
+  padding: 35px 50px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  z-index: 20;
-  cursor: pointer; /* Shows user they can click to advance */
+  z-index: 10;
 }
 
+/* Name Tag (formerly .name-box) */
 .name-tag {
   position: absolute;
-  top: -18px;
+  top: -22px;
   left: 40px;
-  padding: 5px 25px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  color: #1a1a1a; /* Dark text on colored badge */
+  background: var(--accent-gold);
+  color: #1a1a1a;
+  padding: 8px 30px;
   border-radius: 4px;
+  font-weight: 700;
+  font-size: 1.2em;
+  font-family: 'Cinzel', serif;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  /* Optional: The angled cut effect */
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
   text-transform: uppercase;
-  border: 2px solid white;
 }
 
 .dialogue-text {
-  font-size: 1.3rem;
+  flex-grow: 1;
+  font-size: 1.3em;
   line-height: 1.6;
-  margin: 10px 0 0 0;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  margin: 0;
 }

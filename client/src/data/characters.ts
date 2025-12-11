@@ -15,15 +15,14 @@ export const Willow: CharacterDef = {
   name: "Willow",
   color: "#ffd27f",
   sprites: {
-    // Map "default" and "happy" to the same image if that's what you have
     default: "/assets/sprites/Willow/willow-happy.png",
     happy: "/assets/sprites/Willow/willow-happy.png",
-    
-    // Make sure these match your actual filenames in the public folder!
     angry: "/assets/sprites/Willow/willow-angry.png",
     sad: "/assets/sprites/Willow/willow-sad.png",
     surprised: "/assets/sprites/Willow/willow-surprised.png", 
-    unsure: "/assets/sprites/Willow/willow-unsure.png"
+    unsure: "/assets/sprites/Willow/willow-unsure.png",
+    frustrated: "/assets/sprites/Willow/willow-frustrated.png",
+    awkward: "/assets/sprites/Willow/willow-awkward.png"
   }
 };
 
@@ -34,4 +33,21 @@ export const Nova: CharacterDef = {
   sprites: {
     default: "/assets/sprites/Nova/nova-default.png",
   }
+};
+
+export const Dean: CharacterDef = {
+  id: "dean",
+  name: "Dean",
+  color: "#cccccc", // Grey for the Dean
+  sprites: {
+    default: "" // No sprite, just a voice
+  }
+};
+
+// Player/Protagonist shortcut if needed
+export const Clover: CharacterDef = {
+    id: "clover",
+    name: "Clover",
+    color: "#9b72cf",
+    sprites: { default: "" }
 };

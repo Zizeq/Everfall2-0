@@ -1,10 +1,10 @@
-import { Willow, type CharacterDef } from './characters';
+import { Willow, Dean, type CharacterDef } from './characters';
 
 // Define the exact shape of a "Scene" or "Moment" in your game
 export interface StoryNode {
   id: number;
   text: string;
-  character?: CharacterDef; // <--- FIXED: No more 'any'!
+  character?: CharacterDef;
   emotion?: string;
   background?: string;
 }
@@ -18,9 +18,8 @@ export const MAIN_STORY: StoryNode[] = [
   },
   { 
     id: 2, 
-    text: "Congratulations, graduates! You have worked hard to reach this moment.", 
-    // We added 'id: "dean"' below so this object satisfies the CharacterDef rules
-    character: { id: "dean", name: "Dean", color: "#333", sprites: { default: "" } } 
+    text: "Congratulations, graduates! You have worked hard and persisted through many challenges to reach this moment.", 
+    character: Dean
   },
   
   // Scene 2: Willow appears
